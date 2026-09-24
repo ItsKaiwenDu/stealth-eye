@@ -1,3 +1,5 @@
+![Banner](assets/banner.png)
+
 # Stealth-Eye
 
 A reproducible toolkit for behavioral fingerprinting of anonymous AI model endpoints using paired-prompt stylometry.
@@ -83,10 +85,12 @@ All generated tables, predictions, and visualization charts are written to `data
 
 ## 4. Repository Structure
 
-The repository is organized into three directories and three root files:
+The repository is organized into four directories and three root files:
 
 ```text
 Stealth-Eye/
+├── assets/
+│   └── banner.png                     # Repository banner asset
 ├── example/
 │   └── ox-alpha/                      # Proof of reliability: Ox Alpha -> GLM-5.3 case study
 │       ├── study.json                 # Study metadata
