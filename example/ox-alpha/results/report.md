@@ -24,11 +24,11 @@ Reference macro recall: 72.7%
 
 The closest reference is **GLM-5.3-Flash**, followed by **GLM-5.2**. The leading candidate wins 100.0% of prompt-bootstrap resamples.
 
-This is not a final attribution. Collect more matched prompts and/or improve reference separability before treating the ranking as evidence.
+This is not a final attribution. Collect more matched prompts and/or improve reference separability before treating ranking as evidence.
 
 ## Warnings
 
-- sources have unmatched prompt IDs; only the intersection will be analyzed
+- sources have unmatched prompt IDs; only intersection will be analyzed
 
 ## Guardrails
 

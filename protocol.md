@@ -16,13 +16,13 @@ flowchart LR
 
 ## Step 1: Scaffold a New Study
 
-Create an isolated study directory using the built-in generator:
+Create an isolated study directory using built-in generator:
 
 ```bash
 python3 script/new_study.py data/my-stealth-study
 ```
 
-This creates the standard study directory structure under `data/my-stealth-study/`:
+This creates standard study directory structure under `data/my-stealth-study/`:
 ```text
 data/my-stealth-study/
 ├── study.json         # Title and metadata
@@ -53,7 +53,7 @@ candidate_c,reference,Model-C-v1
 > Include plausible alternatives, adjacent versions, and suspected base checkpoints. Do not test only distant models.
 
 ### 2. `models.json`
-Specify the endpoint and generation settings for each `source_id`:
+Specify endpoint and generation settings for each `source_id`:
 
 ```json
 {
@@ -88,9 +88,9 @@ Edit `prompts.md` in your study directory.
 Format each prompt under an `### <prompt_id>` header:
 
 ```markdown
-### p01 — constrained fiction
+### p01 - constrained fiction
 
-Write a self-contained literary story of 700–900 words about...
+Write a self-contained literary story of 700-900 words about...
 ```
 
 ---
@@ -127,7 +127,7 @@ python3 script/collect_chat_completions.py \
 
 ## Step 5: Validate Dataset Integrity
 
-Before analyzing, verify that all sources completed the same prompt intersection:
+Before analyzing, verify that all sources completed same prompt intersection:
 
 ```bash
 python3 script/analyze.py --study data/my-stealth-study validate
@@ -142,7 +142,7 @@ Validation checks:
 
 ## Step 6: Run Fingerprint Analysis
 
-Execute the 460-feature stylometry pipeline:
+Execute 460-feature stylometry pipeline:
 
 ```bash
 python3 script/analyze.py --study data/my-stealth-study run
@@ -158,9 +158,9 @@ Outputs written to `data/my-stealth-study/results/`:
 
 ---
 
-## Step 7: Interpret the Results
+## Step 7: Interpret Results
 
-Evaluate the results in the following order:
+Evaluate results in following order:
 
 ### 1. Reference Control Accuracy (Separability)
 - **$\ge 70\%$**: References are distinguishable under these prompts. Target ranking is meaningful.
@@ -168,8 +168,8 @@ Evaluate the results in the following order:
 
 ### 2. Distance Margin & Bootstrap Win Rate
 - **Mean Distance**: Lower distance indicates closer stylistic proximity in standardized residual space.
-- **Bootstrap Win Rate (4,000 resamples)**: Measures how consistently the top candidate wins across subsets of prompts.
-- **Prompt Votes**: Number of individual prompts where the reference was ranked #1.
+- **Bootstrap Win Rate (4,000 resamples)**: Measures how consistently top candidate wins across subsets of prompts.
+- **Prompt Votes**: Number of individual prompts where reference was ranked #1.
 
 ### 3. Status Labels
 
@@ -183,6 +183,6 @@ Evaluate the results in the following order:
 
 ## Safeguards & Caveats
 
-1. **Ranking $\neq$ Identity**: A result proves behavioral proximity among the supplied candidates. It does not establish model weights, training lineage, or provider identity.
+1. **Ranking $\neq$ Identity**: A result proves behavioral proximity among supplied candidates. It does not establish model weights, training lineage, or provider identity.
 2. **Candidate Universe**: The analysis cannot detect candidates omitted from `manifest.csv`.
 3. **No Target Contamination**: Target outputs are never used in feature scaling, standardization, or centroid construction.

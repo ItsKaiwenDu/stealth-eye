@@ -16,9 +16,9 @@
   DeepSeek V4 Flash, Gemini 3.7 Flash, and Ox Alpha.
 - Native/default reasoning: GLM 5.2, MiMo V2.5, and MiniMax M3. Enforcing the
   generic High setting on GLM 5.2 and MiniMax caused completion budgets to be
-  consumed without a visible final answer during the pilot. MiMo was moved to
-  the same native/default path because its routed providers did not consistently
-  expose the generic control.
+  consumed without a visible final answer during pilot. MiMo was moved to
+  same native/default path because its routed providers did not consistently
+  expose generic control.
 - The initial `p01` pilot for most sources predates protocol version 2. Its
   metadata therefore lacks `protocol_version` and `require_parameters`. GLM 5.2
   and MiniMax `p01` were recollected under version 2 after empty pilot outputs.
@@ -38,12 +38,12 @@ GLM 5.3, Gemini 3.7 Flash, MiniMax M3, and Ox Alpha remained on one provider eac
 - GLM 5.2 produced intermittent empty final answers when High reasoning was
   enforced. It was recollected using native/default reasoning.
 - GLM 5.2 `p10` ended with `finish_reason=length` at 6,001 completion tokens. It
-  was retained unchanged as required by the protocol.
+  was retained unchanged as required by protocol.
 - Ox Alpha experienced repeated upstream shared-pool HTTP 429 responses and one
   request that remained open for more than nine minutes.
 - Ox Alpha `p12` could not be collected. Phase-1 analysis therefore uses the
   intersection `p01`–`p11`: 11 matched prompts across all eight sources.
-- The collector was updated during the pilot with certificate handling,
+- The collector was updated during pilot with certificate handling,
   heartbeats, resumable collection, bounded parallelism, empty-response retries,
   and patient 429 backoff. These operational changes do not edit saved answers.
 
