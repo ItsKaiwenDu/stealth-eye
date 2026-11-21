@@ -6,7 +6,7 @@
 
 > **Python 3.9+** · NumPy · Matplotlib · OpenRouter · OpenAI-Compatible APIs
 
-Open-source under **MIT License**.
+[![CI](https://github.com/ItsKaiwenDu/Stealth-Model-Fingerprint-Lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ItsKaiwenDu/Stealth-Model-Fingerprint-Lab/actions/workflows/ci.yml)
 
 ---
 
@@ -93,6 +93,7 @@ Stealth-Eye/
 ├── data/          # Starter study template and master 30-prompt bank
 ├── example/       # Preserved case study (ox-alpha) data, logs, and results
 ├── script/        # CLI tools for scaffolding, collection, and stylometry analysis
+├── tests/         # Lightweight smoke tests for CLI and feature extraction
 ├── LICENSE        # MIT License
 ├── PROOF.md       # Ox Alpha -> GLM-5.3-Flash proof-of-concept results
 ├── protocol.md    # Step-by-step testing and attribution protocol guide
