@@ -1,6 +1,6 @@
 ![Banner](assets/banner.png)
 
-# stealth-eye: Behavioral Fingerprinting for Anonymous AI Models
+# Stealth Eye: Behavioral Fingerprinting for Anonymous AI Models
 
 > A reproducible toolkit for behavioral fingerprinting of anonymous AI model endpoints using paired-prompt stylometry, reference-only normalization, and bootstrap stability controls.
 
