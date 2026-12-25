@@ -1,4 +1,4 @@
-# Stealth-Eye Testing Protocol
+# stealth-eye Testing Protocol
 
 A step-by-step operational guide for fingerprinting unknown or stealth AI endpoints against reference candidates using paired-prompt stylometry.
 

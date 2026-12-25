@@ -1,4 +1,4 @@
-"""Lightweight smoke tests for Stealth-Eye scripts."""
+"""Lightweight smoke tests for stealth-eye scripts."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "script"))
 
 import analyze  # noqa: E402
 import numpy as np  # noqa: E402
+import setup_env  # noqa: E402
 
 
 class SmokeTests(unittest.TestCase):
@@ -57,6 +58,20 @@ class SmokeTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, msg=result.stderr)
+
+    def test_setup_env_writes_and_preserves_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env_path = Path(tmp) / ".env"
+            env_path.write_text("# comment\nEXISTING='keep'\nOPENROUTER_API_KEY='old'\n", encoding="utf-8")
+            lines, values = setup_env.parse_existing_env(env_path)
+            self.assertEqual(values["OPENROUTER_API_KEY"], "old")
+
+            setup_env.write_env_file(env_path, lines, {"OPENROUTER_API_KEY": "sk-new", "PROVIDER_API_KEY": "p'key"})
+            _, updated = setup_env.parse_existing_env(env_path)
+            self.assertEqual(updated["EXISTING"], "keep")
+            self.assertEqual(updated["OPENROUTER_API_KEY"], "sk-new")
+            self.assertIn("PROVIDER_API_KEY='p'\\''key'", env_path.read_text(encoding="utf-8"))
+            self.assertEqual(env_path.stat().st_mode & 0o777, 0o600)
 
 
 if __name__ == "__main__":

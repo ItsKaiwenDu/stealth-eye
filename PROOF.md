@@ -1,8 +1,8 @@
 # Proof of Concept: Ox Alpha to GLM-5.3-Flash
 
-This repository keeps **Ox Alpha** case study as a real-world test of Stealth-Eye.
+This repository keeps **Ox Alpha** case study as a real-world test of stealth-eye.
 
-Stealth-Eye was run against OpenRouter's anonymous `stealth/ox-alpha` endpoint before **GLM-5.3-Flash** was publicly named. The stylometry screen ranked GLM-5.3 first among all candidates. When ZhipuAI later released GLM-5.3-Flash, it confirmed endpoint was that model.
+stealth-eye was run against OpenRouter's anonymous `stealth/ox-alpha` endpoint before **GLM-5.3-Flash** was publicly named. The stylometry screen ranked GLM-5.3 first among all candidates. When ZhipuAI later released GLM-5.3-Flash, it confirmed endpoint was that model.
 
 ## Preserved Case Study Results
 
@@ -27,5 +27,5 @@ Stealth-Eye was run against OpenRouter's anonymous `stealth/ox-alpha` endpoint b
 ## Caveats
 
 - **Relative Ranking, Not Identity**: Stylometric proximity shows similar writing behavior, not proof of shared weights, fine-tuning, or backend identity.
-- **Candidate Universe**: Stealth-Eye only compares models listed in `manifest.csv`. If true model is missing, it returns closest available candidate.
+- **Candidate Universe**: stealth-eye only compares models listed in `manifest.csv`. If true model is missing, it returns closest available candidate.
 - **Reasoning Controls**: Provider differences in reasoning settings can change output length and style. Log any mismatches in `experiment_log.md`.
